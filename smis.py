@@ -1,4 +1,8 @@
 sdt = {}
+phy = None
+chem = None
+maths = None
+eng = None
 
 def add_sdt():
 	n = int(input("Enter the number of students to be added: "))
@@ -57,11 +61,18 @@ def attendance():
 		else:
 			print("The student is short of attendance")
 			
+def see_all():
+	for value in sdt.values():
+		print("="*50)
+		print(f"Student Name: {value[0]}\nPercentage: {value[1]}\n")
+		print("="*50)
 
 print("		Mahesh PU College - Student Management System")
 print('''
 type \"help\" for more information\"
 ''')
+
+
 while True:
 	menu = input(">")
 	ml = menu.split()
@@ -71,21 +82,33 @@ while True:
 			
 		elif ml[0] == "add" and ml[1] == "marks":
 			add_marks()
+		
 		elif menu.lower() == "attendance":
 			attendance()
+		
 		elif menu == "help":
 			print("""
-		new\t\t\t add a new student
-		marks\t\t\t operations related to marks of students
-	
-		marks:
-		add\t\t\t add marks of a student
-			
+		add <marks>\t\t\t add marks of a student
+		add <sdt>\t\t\t add new student
 		help\t\t\t shows all commands
+		attendace\t\t\t check attendance of student
 		""")
+		
 		elif ml[0] == "see" and ml[1] == "all": 
-			print(sdt)
-	except:
+			see_all()
+
+		elif ml[0] == "see" and ml[1] == "topper":
+			sdtl = list(sdt.values())
+			top = []
+			for pm in sdtl:
+				top.append(pm[1])
+			print(max(top))
+			
+		elif ml[0] == "see" and int(ml[1]) in sdt.keys():
+			print(f"Student Name: {sdt[int(ml[1])][0]}\nPercentage: {sdt[int(ml[1])][1]}")
+	except Exception as e:
+		print(e)
 		continue
 	else:
 		continue
+
